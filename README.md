@@ -1,4 +1,4 @@
-#Sistema RAG para Generación de Ejercicios Académicos
+# Sistema RAG para Generación de Ejercicios Académicos
 
 Un sistema inteligente que genera ejercicios académicos personalizados usando técnicas de RAG (Retrieval-Augmented Generation) y ChromaDB.
 
@@ -13,7 +13,18 @@ Este sistema puede:
 -  **Buscar información** en documentos académicos procesados
 -  **Evaluar la calidad** de los ejercicios generados
 
-##Instalación
+## Del material de clase al ejercicio
+
+```mermaid
+flowchart TD
+    PDF["PDF de la materia"] --> Text["Texto, OCR y descripciones de imágenes"]
+    Text --> DB["Fragmentos indexados en ChromaDB"]
+    Config["Materia, dificultad y tipo de ejercicio"] --> Gen["Generador de ejercicios"]
+    DB -->|Contexto recuperado| Gen
+    Gen --> Export["PDF, TXT o TeX"]
+```
+
+## Instalación
 
 ### Verificar que tienes Python
 
